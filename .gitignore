@@ -7,3 +7,9 @@ audit/
 
 # 人間向けに書き直した派生文書(human-readable-writing スキルの出力先。正式な文書ではない)
 human-readable/
+
+# 実機確認用 Fess のビルド・実行ディレクトリ(.claude/skills/verify-fess)
+.fess-dev/
+
+# Playwright CLI の出力(認証情報を含むことがある)
+.playwright-cli/

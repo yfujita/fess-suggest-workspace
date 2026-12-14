@@ -19,6 +19,7 @@
 - 作業ワークフロー: `.claude/rules/task-workflow.md`(サブエージェントの使い分けもここに従う)
 - タスクの設計書: `agent_tasks/{タスク名}/task_docs/`
 - 共通リファレンス: `docs/global/references/`
+- 実機確認: `verify-fess` スキル(`.claude/skills/verify-fess/`)で Fess をビルド・起動し、API とブラウザ(`playwright-cli` スキル)で確かめる。画面を含む確認は `fess-verifier` サブエージェントに任せられる
 - 監査ログ: Hooks(`.claude/settings.json`)が `.claude/hooks/audit.py` で実行イベントを `agent_tasks/{タスク名}/audit/events.jsonl` に自動記録する(gitignore対象。タスク未特定時は `.claude/audit/events.jsonl`)
 - 人間向けの文書: ユーザーが人間向けの文章や既存文書の読みやすい版を求めたときは `human-readable-writing` スキル(`.claude/skills/human-readable-writing/`)を使う。出力先の `human-readable/` は gitignore 対象の派生物で、設計・実装の根拠として参照しない
 
