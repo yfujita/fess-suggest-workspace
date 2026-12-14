@@ -13,33 +13,20 @@
 
 
 
-## エージェントドキュメント
+## 参照先
 
-エージェント用のドキュメントをagent_docs配下に作成する。
+- タスク管理: `agent_tasks/{タスク名}/`(新規タスクは `scripts/new-task.sh` で作成する)
+- 作業ワークフロー: `.claude/rules/task-workflow.md`(サブエージェントの使い分けもここに従う)
+- タスクの設計書: `agent_tasks/{タスク名}/task_docs/`
+- 共通リファレンス: `docs/global/references/`
+- 監査ログ: Hooks(`.claude/settings.json`)が `.claude/hooks/audit.py` で実行イベントを `agent_tasks/{タスク名}/audit/events.jsonl` に自動記録する(gitignore対象。タスク未特定時は `.claude/audit/events.jsonl`)
+- 人間向けの文書: ユーザーが人間向けの文章や既存文書の読みやすい版を求めたときは `human-readable-writing` スキル(`.claude/skills/human-readable-writing/`)を使う。出力先の `human-readable/` は gitignore 対象の派生物で、設計・実装の根拠として参照しない
 
-### global
+## 開発ルール
 
-タスク間で共通の基本的となる知識を格納する。
-
-- reference: agent_docs/global/references/
-
-### tasks
-
-タスクドキュメントを格納する。
-
-- tasks: agent_docs/tasks/[タスク名]/
-
-## サブエージェント
-
-タスクを実施する際は、サブエージェントを適切に使用する。
-
-- プラン作成: work-plan-creator
-- 技術的調査: tech-architect
-- コード実装: code-implementer
-- ドキュメント作成: doc-writer
-- コードレビュー: code-reviewer
-- テスト観点のレビュー: test-reviewer
-- タスクのプロセス・成果物のレビュー: task-reviewer
+- 既存の設計・実装との整合性を優先する
+- 要件にない機能を追加しない
+- 変更に対応する検証(ビルド・テスト・リントなど)を実施する
 
 ## 制約
 
